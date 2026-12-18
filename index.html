@@ -221,14 +221,19 @@ footer h3{font-family:'Mitr';letter-spacing:5px;color:var(--cream)}footer small{
 <p class="credit">ESG · รีไซเคิล · ต้นไม้แห่งการเกิดใหม่</p>
 </div></div>
 
-<script>
-// ===== ตั้งค่า: วาง Web app URL จาก Google Apps Script =====
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyUbLMBIgNGRGnjVFMLyVY9U17DYZB8SAI6LuVdUt3DBJ04qt-Zo7-fa6IErnZtpoUO4A/exec';
-// ==========================================================
-const SAMPLES=[
- {name:'น้องแอนนา',message:'ขอให้ทุกคนมีความสุขมาก ๆ สุขภาพแข็งแรง ปีใหม่นี้สมหวังทุกอย่างเลยนะคะ',color:'#ff6fa8',time:'2026-12-01'},
- {name:'พี่บิว',message:'ขอให้มีความสุขทุกวัน',color:'#2fc48d',time:'2026-12-02'},
- {name:'ผู้มาเยือน',message:'ต้นไม้แห่งการเกิดใหม่ สวยมาก',color:'#f5b400',time:'2026-12-03'}];
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCjvF3dpuA0-KbR_WCbkRMHNwH6GisyJRs",
+  authDomain: "marry-3001.firebaseapp.com",
+  projectId: "marry-3001",
+  storageBucket: "marry-3001.firebasestorage.app",
+  messagingSenderId: "612509278946",
+  appId: "1:612509278946:web:083460ba7592ffe59bb4bb"
+};
+const db = getFirestore(initializeApp(firebaseConfig));
+const wishesCol = collection(db, 'wishes');
 
 /* garland bulbs */
 (()=>{const g=document.getElementById('bulbs'),cols=['#ff4561','#f5c451','#3ee6d0','#ff9ec7','#8ef0c8','#4aa8ff'];
@@ -259,29 +264,31 @@ function spot(seed){let r=seed,best=null,bd=-1;
   const y=0.28+v*0.6,half=(y*400-70)/285*115/300*0.88,x=0.5+(u*2-1)*half;
   const d=Math.min(1,...placed.map(p=>Math.hypot(p[0]-x,(p[1]-y)*.75)));if(d>bd){bd=d;best=[x,y]}if(d>.13)break}
  placed.push(best);return best}
-function render(newOne){
+let known=null;
+function render(){
  const box=document.getElementById('treebox');box.querySelectorAll('.tag').forEach(e=>e.remove());placed=[];
  wishes.forEach((w,i)=>{const[x,y]=spot(hash(w.name+w.message+w.time));const d=document.createElement('div');
-  d.className='tag'+(w===newOne?' new':'');d.style.cssText=`left:${x*100}%;top:${y*100}%;background:${w.color||'#ff6fa8'};animation-delay:${(i%6)*.3}s`;
+  d.className='tag'+(known&&!known.has(w.id)?' new':'');d.style.cssText=`left:${x*100}%;top:${y*100}%;background:${w.color||'#ff6fa8'};animation-delay:${(i%6)*.3}s`;
   d.textContent=w.name.slice(0,8);d.title=w.name;d.onclick=()=>showPop(w);box.appendChild(d)});
  document.getElementById('total').textContent=wishes.length;
  document.getElementById('list').innerHTML=[...wishes].reverse().map(w=>`<div class="li"><b><i style="background:${esc(w.color)}"></i>${esc(w.name)}</b>${esc(w.message)}</div>`).join('');
 }
 function showPop(w){document.getElementById('pop').innerHTML=`<b>${esc(w.name)}</b><br>${esc(w.message)}`}
-async function load(){
- if(SCRIPT_URL.startsWith('PASTE')){wishes=JSON.parse(localStorage.wishes||'null')||[...SAMPLES];return render()}
- try{wishes=await (await fetch(SCRIPT_URL)).json()}catch(e){wishes=[...SAMPLES]}render()}
-load();setInterval(()=>!SCRIPT_URL.startsWith('PASTE')&&!document.hidden&&load(),30000);
+// realtime: ทุกคนเห็นคำอวยพรใหม่ทันที
+onSnapshot(query(wishesCol,orderBy('time')),snap=>{
+ wishes=snap.docs.map(d=>({id:d.id,...d.data()}));
+ render();known=new Set(wishes.map(w=>w.id));
+},err=>{console.error(err);document.getElementById('pop').textContent='โหลดคำอวยพรไม่สำเร็จ'});
 
 document.getElementById('form').onsubmit=async e=>{
  e.preventDefault();const f=e.target,btn=f.querySelector('button'),msg=document.getElementById('msg');
- const w={...Object.fromEntries(new FormData(f)),time:new Date().toISOString()};
+ const fd=Object.fromEntries(new FormData(f));
+ const w={name:fd.name.trim(),message:fd.message.trim(),color:fd.color,time:new Date().toISOString()};
  btn.disabled=true;msg.textContent='กำลังแขวน...';
  try{
-  if(SCRIPT_URL.startsWith('PASTE')){wishes.push(w);localStorage.wishes=JSON.stringify(wishes)}
-  else{await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(w)});wishes.push(w)}
-  render(w);showPop(w);msg.textContent='แขวนคำอวยพรเรียบร้อย 🎉';f.reset();sparkle(btn);
- }catch(err){msg.textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง'}
+  await addDoc(wishesCol,w);
+  showPop(w);msg.textContent='แขวนคำอวยพรเรียบร้อย 🎉';f.reset();sparkle(btn);
+ }catch(err){console.error(err);msg.textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง'}
  btn.disabled=false};
 
 function sparkle(el){const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent=['✨','⭐','❄️'][i%3];
