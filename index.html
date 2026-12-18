@@ -111,10 +111,46 @@ h2{font-family:'Mitr',sans-serif;text-align:center;font-size:1.8rem;color:var(--
 
 footer{margin-top:30px;text-align:center;padding:16px;border-radius:14px;background:linear-gradient(180deg,#e0243f,#a30f26);border:2px solid var(--gold)}
 footer h3{font-family:'Mitr';letter-spacing:5px;color:var(--cream)}footer small{letter-spacing:3px;font-size:.65rem}
+/* envelope intro */
+body.locked{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+ background:radial-gradient(ellipse at center,#3a1f4d 0%,#160a20 70%);transition:opacity 1s .6s,visibility 1s .6s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .hint{color:var(--cream);letter-spacing:3px;font-weight:600;animation:blink 1.6s infinite;text-align:center}
+#intro .hint small{display:block;letter-spacing:6px;font-size:.7rem;color:var(--pink)}
+.envl{position:relative;width:300px;height:200px;cursor:pointer;perspective:800px;filter:drop-shadow(0 20px 40px #000a);transition:transform .8s}
+.envl:hover{transform:scale(1.04) rotate(-1deg)}
+.envl .back{position:absolute;inset:0;background:linear-gradient(135deg,#c4122c,#8e0c20);border-radius:8px;border:2px solid var(--gold)}
+.envl .letter{position:absolute;left:16px;right:16px;top:12px;height:170px;background:#fff8f2;border-radius:6px;color:#3a1830;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Mitr';transition:transform 1s .5s;z-index:1;border-top:5px dashed var(--red)}
+.envl .letter b{font-size:1.25rem;color:var(--red)}.envl .letter span{font-size:.75rem;letter-spacing:3px;color:#1f8a4c}
+.envl .front{position:absolute;inset:0;z-index:2;border-radius:8px;background:linear-gradient(160deg,#c4122c,#a00d24);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.envl .flap{position:absolute;top:0;left:0;width:100%;height:0;z-index:3;border-left:150px solid transparent;border-right:150px solid transparent;border-top:115px solid #d81a35;
+ transform-origin:top;transition:transform .7s,z-index 0s .35s;filter:drop-shadow(0 3px 2px #0004)}
+.envl .seal{position:absolute;left:50%;top:112px;transform:translate(-50%,-50%);z-index:4;width:62px;height:62px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#ffe39a,var(--gold) 60%,#b8862b);display:flex;align-items:center;justify-content:center;font-size:28px;
+ box-shadow:0 0 18px #f5c451,inset 0 -3px 6px #0003;animation:sealp 1.6s infinite;transition:opacity .3s}
+@keyframes sealp{50%{transform:translate(-50%,-50%) scale(1.1)}}
+.envl .holly{position:absolute;z-index:5;top:-16px;right:-12px;font-size:30px}
+#intro.open .seal{opacity:0}
+#intro.open .flap{transform:rotateX(180deg);z-index:0}
+#intro.open .letter{transform:translateY(-110px)}
+#intro.open .envl{transform:translateY(60px) scale(1.05)}
+
 .credit{text-align:center;font-size:.7rem;opacity:.6;margin-top:10px}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="intro">
+ <div class="hint">✨ คุณได้รับการ์ดคริสต์มาส ✨<small>TREE OF REBIRTH</small></div>
+ <div class="envl" id="envl" role="button" tabindex="0" aria-label="เปิดซอง">
+  <div class="back"></div>
+  <div class="letter"><span>MERRY CHRISTMAS 2026</span><b>ต้นไม้แห่งการเกิดใหม่</b><span>🎄 ♻️ 🎁</span></div>
+  <div class="front"></div><div class="flap"></div>
+  <div class="seal">🎄</div><div class="holly">🌿</div>
+ </div>
+ <div class="hint">แตะที่ซองเพื่อเปิด</div>
+</div>
 <div class="aurora"></div>
 <canvas id="fx"></canvas>
 
@@ -221,6 +257,16 @@ footer h3{font-family:'Mitr';letter-spacing:5px;color:var(--cream)}footer small{
 <p class="credit">ESG · รีไซเคิล · ต้นไม้แห่งการเกิดใหม่</p>
 </div></div>
 
+<script>
+/* envelope open */
+const intro=document.getElementById('intro'),envl=document.getElementById('envl');
+function openEnv(){if(intro.classList.contains('open'))return;intro.classList.add('open');
+ setTimeout(()=>window.sparkle&&(sparkle(envl),sparkle(envl)),500);
+ setTimeout(()=>{intro.classList.add('gone');document.body.classList.remove('locked')},1500);
+ setTimeout(()=>intro.remove(),2800)}
+envl.addEventListener('click',openEnv);envl.addEventListener('keydown',e=>(e.key==='Enter'||e.key===' ')&&openEnv());
+
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
@@ -291,8 +337,8 @@ document.getElementById('form').onsubmit=async e=>{
  }catch(err){console.error(err);msg.textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง'}
  btn.disabled=false};
 
-function sparkle(el){const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent=['✨','⭐','❄️'][i%3];
- s.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top}px;z-index:99;pointer-events:none;transition:all 1s ease-out;font-size:14px`;document.body.appendChild(s);
+window.sparkle=sparkle;function sparkle(el){const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent=['✨','⭐','❄️'][i%3];
+ s.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top}px;z-index:300;pointer-events:none;transition:all 1s ease-out;font-size:14px`;document.body.appendChild(s);
  requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*200}px,${-Math.random()*150}px)`;s.style.opacity=0});setTimeout(()=>s.remove(),1100)}}
 document.querySelectorAll('.btn').forEach(b=>b.addEventListener('pointerenter',()=>sparkle(b)));
 </script>
