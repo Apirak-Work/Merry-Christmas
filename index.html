@@ -321,8 +321,16 @@ function render(){
 }
 function showPop(w){document.getElementById('pop').innerHTML=`<b>${esc(w.name)}</b><br>${esc(w.message)}`}
 // realtime: ทุกคนเห็นคำอวยพรใหม่ทันที
+/* ===== ตัวกรองคำหยาบ: เพิ่ม/ลบคำได้ใน BAD_WORDS ===== */
+const BAD_WORDS=['ควย','เหี้ย','เหี่ย','เชี่ย','เชี้ย','สัส','ไอ้สัด','อีสัด','อีหี','แตด','เย็ด','เยด','มึง','พ่อมึง','แม่มึง','ไอ้เวร','อีเวร','ระยำ','ชาติหมา','อีดอก','ดอกทอง','กะหรี่','ส้นตีน','จัญไร','ไอ้ห่า','อีห่า','ฉิบหาย','แม่ง','เสือก','ไอ้ควาย','สถุน','ร่าน','ตอแหล','ไอ้สัตว์','อีสัตว์','หน้าหี',
+ 'fuck','fck','fuk','shit','bitch','asshole','dick','pussy','cunt','bastard','motherfucker','slut','whore'];
+const norm=t=>String(t).toLowerCase().normalize('NFC')
+ .replace(/[^a-z\u0E01-\u0E5B]/g,'')            // ตัดช่องว่าง จุด สัญลักษณ์ ตัวเลข ที่แทรกกลางคำ
+ .replace(/(.)\1+/g,'$1');                       // ตัวซ้ำ เช่น ควยยยย
+const BAD=BAD_WORDS.map(norm);
+const isBad=t=>{const n=norm(t);return BAD.some(w=>n.includes(w))};
 onSnapshot(query(wishesCol,orderBy('time')),snap=>{
- wishes=snap.docs.map(d=>({id:d.id,...d.data()}));
+ wishes=snap.docs.map(d=>({id:d.id,...d.data()})).filter(w=>!isBad(w.name)&&!isBad(w.message)); // ซ่อนอันที่มีคำหยาบ
  render();known=new Set(wishes.map(w=>w.id));
 },err=>{console.error(err);document.getElementById('pop').textContent='โหลดคำอวยพรไม่สำเร็จ'});
 
@@ -330,6 +338,7 @@ document.getElementById('form').onsubmit=async e=>{
  e.preventDefault();const f=e.target,btn=f.querySelector('button'),msg=document.getElementById('msg');
  const fd=Object.fromEntries(new FormData(f));
  const w={name:fd.name.trim(),message:fd.message.trim(),color:fd.color,time:new Date().toISOString()};
+ if(isBad(w.name)||isBad(w.message)){msg.textContent='🙏 กรุณาใช้ถ้อยคำสุภาพนะคะ';return}
  btn.disabled=true;msg.textContent='กำลังแขวน...';
  try{
   await addDoc(wishesCol,w);
