@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ต้นไม้แห่งการเกิดใหม่ · Tree of Rebirth</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0d26;--card:#22112f;--pink:#ff9ec7;--mint:#8ef0c8;--cream:#fff1b8;--gold:#f5c451;--red:#e0243f;--neon:#3ee6d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Prompt',sans-serif;background:radial-gradient(ellipse at top,#3a2147 0%,var(--bg) 45%,#0d0614 100%) fixed;color:#fff;line-height:1.75;overflow-x:hidden;min-height:100vh}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.22;filter:blur(80px);
+ background:radial-gradient(circle at 20% 30%,var(--pink),transparent 35%),radial-gradient(circle at 80% 20%,var(--mint),transparent 35%),radial-gradient(circle at 50% 80%,var(--gold),transparent 35%);animation:aur 25s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate(5%,-4%) rotate(12deg)}}
+.wrap{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:70px 18px 40px;background:#1c0e2899;box-shadow:0 0 80px #000a}
+.content{position:relative;z-index:3}
+
+/* garland + wreaths */
+.garland{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(480px,100vw);height:60px;z-index:4;pointer-events:none}
+.bulb{animation:blink 1.2s infinite}
+.bulb:nth-child(odd){animation-delay:.6s}
+@keyframes blink{50%{opacity:.25}}
+.wreath{position:fixed;width:58px;height:58px;z-index:4;pointer-events:none;border-radius:50%;
+ border:9px dotted #1f8a4c;box-shadow:0 0 0 4px #145c33,0 0 14px #2f6;}
+.wreath:after{content:'🎀';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:18px}
+.wreath.tl{top:4px;left:calc(50% - 240px)}.wreath.tr{top:4px;right:calc(50% - 240px)}
+.wreath.bl{bottom:6px;left:calc(50% - 240px)}.wreath.br{bottom:6px;right:calc(50% - 240px)}
+@media(max-width:480px){.wreath.tl,.wreath.bl{left:2px}.wreath.tr,.wreath.br{right:2px}.wreath{width:46px;height:46px}}
+
+/* header */
+header{text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:4px 16px;border:1px solid #b79bd8;border-radius:30px;font-size:.8rem;font-weight:500;background:#ffffff0d}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.kicker{margin-top:22px;color:var(--cream);letter-spacing:5px;font-weight:600;font-size:.8rem}
+h1{font-family:'Mitr',sans-serif;font-weight:700;font-size:clamp(2.6rem,11vw,3.6rem);line-height:1.25;margin:6px 0 10px;
+ background:linear-gradient(90deg,#fff,var(--mint),var(--pink),var(--cream),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px #0008)}
+.sub{color:#eadcf6;font-size:.95rem;font-weight:500}
+
+/* main image */
+.frame{position:relative;margin:28px 6px 10px;padding:14px;border-radius:22px;background:linear-gradient(#2a1438,#2a1438) padding-box,linear-gradient(135deg,var(--gold),#fff3c4,var(--gold)) border-box;border:3px solid transparent;
+ box-shadow:0 0 30px #f5c45177,0 0 120px #ff9ec744}
+.frame:before{content:'';position:absolute;inset:6px;border-radius:16px;pointer-events:none;
+ background:radial-gradient(circle,#fff6b0 2px,transparent 3px) 0 0/16px 16px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:4px;animation:blink 1.5s infinite}
+.frame img{display:block;width:100%;max-height:80vh;object-fit:contain;border-radius:12px;background:#000}
+.corner{position:absolute;font-size:24px;filter:drop-shadow(0 0 6px #ffd76a)}
+.c1{top:-14px;left:-10px}.c2{top:-14px;right:-10px}.c3{bottom:-14px;left:-10px}.c4{bottom:-14px;right:-10px}
+.tagL,.tagR{position:absolute;bottom:-12px;font-size:.7rem;font-weight:600;padding:2px 12px;border-radius:20px}
+.tagL{left:16px;background:#1d6b3e;border:1px solid var(--mint)}.tagR{right:16px;background:#fff;color:var(--red)}
+
+/* divider */
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:34px 0}
+.divider span{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--pink),var(--gold),var(--mint),transparent)}
+.divider b{font-size:22px;filter:drop-shadow(0 0 8px var(--gold));animation:tw 2s infinite}
+@keyframes tw{50%{transform:scale(1.25) rotate(15deg)}}
+
+h2{font-family:'Mitr',sans-serif;text-align:center;font-size:1.8rem;color:var(--gold);text-shadow:0 2px 8px #000}
+.en{display:block;text-align:center;font-size:.7rem;letter-spacing:4px;color:var(--cream);font-weight:600}
+
+.box{background:#1e0f2bf2;border-radius:14px;border:1.5px solid transparent;
+ background:linear-gradient(#1e0f2b,#1e0f2b) padding-box,linear-gradient(135deg,var(--pink),var(--gold),var(--mint)) border-box;box-shadow:0 0 14px #ff9ec733}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.part{padding:14px;display:flex;gap:10px;align-items:flex-start}
+.ico{flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.part h4{font-size:.85rem;line-height:1.4}.part p{font-size:.78rem;color:#e9def3}
+.hl{margin-top:16px;padding:22px 18px;text-align:center;border-radius:16px;background:linear-gradient(160deg,#1f7a42,#0f4a28);border:2px solid var(--mint);box-shadow:0 0 24px #8ef0c866}
+.hl h3{font-family:'Mitr';font-size:1.25rem;line-height:1.5;text-shadow:0 2px 6px #0007}.hl p{color:var(--cream);font-size:.88rem;margin-top:6px;font-weight:500}
+
+.esg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.esg .box{padding:14px 10px;position:relative}
+.esg .box:before{content:'🌿';position:absolute;top:-12px;right:-4px}
+.esg h4{display:flex;align-items:center;gap:6px;font-size:.85rem;line-height:1.3}
+.esg h4 i{font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.esg p,.esg li{font-size:.75rem;color:#efe6f7;margin-top:6px}.esg ul{list-style:none}
+@media(max-width:430px){.esg{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+
+/* wish tree */
+#wish{padding:22px 14px}
+.count{display:table;margin:8px auto 0;font-size:.8rem;padding:2px 14px;border-radius:20px;background:#ffffff14}
+.wt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:430px){.wt{grid-template-columns:1fr}}
+.treebox{position:relative;width:100%;aspect-ratio:3/4}
+.treebox svg{width:100%;height:100%}
+.tag{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid #fff;cursor:pointer;font-size:.55rem;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;line-height:1.1;box-shadow:0 0 10px currentColor;animation:swing 3s ease-in-out infinite;color:#fff;transition:transform .2s}
+.tag:hover{transform:translate(-50%,-50%) scale(1.3);z-index:5}
+.tag.new{animation:pop .7s,swing 3s 1s ease-in-out infinite}
+@keyframes swing{50%{rotate:8deg}}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0)}70%{transform:translate(-50%,-50%) scale(1.5)}}
+.pop{margin-top:8px;background:#fff0f6;color:#3a1830;border-radius:12px;padding:10px 12px;font-size:.82rem;border:2px solid var(--pink);min-height:56px}
+.pop b{color:var(--red)}
+.card{background:#fff8f2;color:#3a1830;border-radius:14px;padding:14px;border-top:6px dashed var(--red);box-shadow:0 0 18px #ff9ec755}
+.card .t{text-align:center;color:var(--red);font-size:.78rem;letter-spacing:2px;font-weight:600}
+.card label{display:block;font-size:.8rem;font-weight:600;margin-top:10px}
+.card input,.card textarea{width:100%;padding:8px 10px;border:1.5px solid #f2b8cf;border-radius:8px;font:inherit;font-size:.85rem;background:#fff}
+.card textarea{min-height:70px;resize:vertical}
+.colors{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.colors label{margin:0;display:flex;align-items:center;gap:4px;font-size:.75rem;padding:2px 8px 2px 3px;border:1.5px solid #eee;border-radius:20px;cursor:pointer}
+.colors input{display:none}.colors i{width:16px;height:16px;border-radius:50%}
+.colors label:has(input:checked){border-color:var(--red);background:#ffe6ef}
+.btn{position:relative;overflow:hidden;width:100%;margin-top:12px;padding:10px;border:none;border-radius:30px;font:600 .9rem 'Prompt';color:#fff;cursor:pointer;
+ background:linear-gradient(180deg,#ff4561,#c4122c);box-shadow:0 0 16px #ff456188;transition:transform .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 26px #ff4561}
+.btn:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover:after{left:120%}
+.btn:disabled{opacity:.6}
+.msg{font-size:.78rem;text-align:center;min-height:1.2em;margin-top:6px}
+.latest{margin-top:12px}.latest h5{font-size:.85rem;margin-bottom:6px}
+.list{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.li{background:#fff;color:#3a1830;border-radius:10px;padding:8px 10px;font-size:.78rem;line-height:1.5}
+.li b{display:flex;align-items:center;gap:6px}.li b i{width:8px;height:8px;border-radius:50%}
+
+footer{margin-top:30px;text-align:center;padding:16px;border-radius:14px;background:linear-gradient(180deg,#e0243f,#a30f26);border:2px solid var(--gold)}
+footer h3{font-family:'Mitr';letter-spacing:5px;color:var(--cream)}footer small{letter-spacing:3px;font-size:.65rem}
+.credit{text-align:center;font-size:.7rem;opacity:.6;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<canvas id="fx"></canvas>
+
+<svg class="garland" viewBox="0 0 480 60" preserveAspectRatio="none">
+ <path d="M0 8 Q60 40 120 14 T240 14 T360 14 T480 8" stroke="#1f8a4c" stroke-width="3" fill="none"/>
+ <g id="bulbs"></g>
+</svg>
+<div class="wreath tl"></div><div class="wreath tr"></div><div class="wreath bl"></div><div class="wreath br"></div>
+
+<div class="wrap"><div class="content">
+<header>
+ <span class="pill"><i></i>โครงการ ESG · Christmas 2026</span>
+ <div class="kicker">TREE OF REBIRTH</div>
+ <h1>ต้นไม้<br>แห่งการเกิดใหม่</h1>
+ <p class="sub">สวยได้โดยไม่ต้องใช้ของใหม่ — เกือบทุกชิ้นส่วนเคยเป็นวัสดุเหลือใช้ ทั้งขวดพลาสติก กล่องกระดาษ บับเบิ้ลกันกระแทก และไฟจากกิจกรรมก่อน ๆ นำกลับมามีชีวิตใหม่ใน Christmas 2026</p>
+</header>
+
+<div class="frame">
+ <img src="tree.jpg" alt="ต้นคริสต์มาสรีไซเคิลสีชมพู" onerror="this.alt='วางรูปต้นไม้ชื่อ tree.jpg ไว้ในโฟลเดอร์เดียวกับหน้าเว็บ';this.style.minHeight='300px'">
+ <span class="corner c1">⭐</span><span class="corner c2">🎀</span><span class="corner c3">🌿</span><span class="corner c4">✨</span>
+ <span class="tagL">♻ วัสดุเหลือใช้ 100%</span><span class="tagR">ไม่ได้ซื้อใหม่</span>
+</div>
+
+<div class="divider"><span></span><b>⭐</b><span></span></div>
+
+<section>
+ <span class="en">TREE STRUCTURE</span>
+ <h2>โครงสร้างต้นไม้</h2>
+ <div class="grid">
+  <div class="box part"><div class="ico" style="background:#e0243f">📦</div><div><h4>โครงสร้างหลัก / โครงโค้งของต้น</h4><p>ทำจากกล่องกระดาษเหลือใช้ ตัดและขึ้นโครงเอง</p></div></div>
+  <div class="box part"><div class="ico" style="background:#f5a623">💡</div><div><h4>โลโก้บริษัทบนยอดต้น</h4><p>ทำจากกล่องกระดาษ ตัดเป็นรูปโลโก้ ไม่ได้สั่งทำใหม่</p></div></div>
+  <div class="box part"><div class="ico" style="background:#1f9a5a">🫧</div><div><h4>ตัวต้นและกระโปรงด้านล่าง</h4><p>หุ้มและตกแต่งด้วยบับเบิ้ลกันกระแทกที่ใช้แล้ว เป็นวัสดุหลักในการตกแต่ง</p></div></div>
+  <div class="box part"><div class="ico" style="background:#3b8fe0">🏮</div><div><h4>โคมไฟการ์ตูนตรงกลาง</h4><p>ทำจากขวดน้ำ PET ที่ใช้แล้ว</p></div></div>
+  <div class="box part"><div class="ico" style="background:#ff6fa8">❄️</div><div><h4>หิมะและขอบหมวก</h4><p>ทำจากปุยนุ่นเหลือใช้</p></div></div>
+  <div class="box part"><div class="ico" style="background:#a0172d">🏷️</div><div><h4>ป้ายคำอวยพร</h4><p>ทำจากกล่องกระดาษตัดเป็นชิ้นเล็ก ๆ</p></div></div>
+ </div>
+ <div class="hl">
+  <div style="font-size:1.4rem">♻️</div>
+  <h3>ทุกส่วนแยกชิ้นได้ ถอดประกอบได้ และนำไปรีไซเคิลต่อได้ทั้งหมด</h3>
+  <p>เกือบ 100% คือของเหลือใช้ ไม่ได้ซื้อใหม่ ไม่ได้ประดิษฐ์จากวัสดุใหม่ เป็นของรีไซเคิลแทบทุกอย่าง</p>
+ </div>
+</section>
+
+<div class="divider"><span></span><b>⭐</b><span></span></div>
+
+<section class="esg">
+ <div class="box"><h4><i style="background:#1f9a5a">E</i><span style="color:var(--mint)">Environment</span></h4><p>ใช้วัสดุเหลือใช้ซ้ำ ลดขยะ และทุกชิ้นส่วนนำไปรีไซเคิลต่อได้</p></div>
+ <div class="box"><h4><i style="background:#ff5c8a">S</i><span style="color:var(--pink)">Social</span></h4><p>พนักงานและผู้มาเยือนร่วมแขวนป้ายคำอวยพรทั้งบนต้นจริงและออนไลน์ สร้างความอบอุ่นและการมีส่วนร่วม</p></div>
+ <div class="box"><h4><i style="background:#3b6fe0">G</i><span style="color:#9cc3ff">Governance</span></h4><ul><li>✓ ใช้ทรัพยากรเหลือใช้อย่างโปร่งใส</li><li>✓ ไม่ซื้อของใหม่โดยไม่จำเป็น</li><li>✓ กระบวนการรับผิดชอบและตรวจสอบได้</li></ul></div>
+</section>
+
+<div class="divider"><span></span><b>⭐</b><span></span></div>
+
+<section id="wish" class="box">
+ <span class="en">ONLINE WISH TREE</span>
+ <h2>แขวนคำอวยพรออนไลน์</h2>
+ <span class="count">✨ คำอวยพรทั้งหมด <b id="total">0</b> ใบ</span>
+ <div class="wt">
+  <div>
+   <div class="treebox" id="treebox">
+    <svg viewBox="0 0 300 400">
+     <defs>
+      <radialGradient id="tg" cx="50%" cy="40%"><stop offset="0" stop-color="#ffc6dd"/><stop offset="1" stop-color="#f27aa8"/></radialGradient>
+      <pattern id="bub" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="4.5" fill="#fff" opacity=".35"/></pattern>
+     </defs>
+     <ellipse cx="150" cy="372" rx="125" ry="16" fill="#fff" opacity=".9"/>
+     <path d="M150 70 L265 355 Q150 380 35 355 Z" fill="url(#tg)"/>
+     <path d="M150 70 L265 355 Q150 380 35 355 Z" fill="url(#bub)"/>
+     <path d="M118 80 Q150 20 185 75 Z" fill="#e0243f"/><circle cx="190" cy="62" r="9" fill="#fff"/>
+     <rect x="112" y="74" width="76" height="12" rx="6" fill="#fff"/>
+     <text x="150" y="40" text-anchor="middle" font-size="26" fill="none" stroke="#3ee6d0" stroke-width="2.5" style="filter:drop-shadow(0 0 4px #3ee6d0)" font-weight="700">✦</text>
+     <polygon points="150,2 156,16 171,16 159,25 163,39 150,30 137,39 141,25 129,16 144,16" fill="#f5c451" style="filter:drop-shadow(0 0 8px #f5c451)"/>
+     <g id="lights"></g>
+     <g style="filter:drop-shadow(0 0 6px #f5c451)">
+      <rect x="85" y="338" width="34" height="28" fill="#e0243f"/><rect x="99" y="338" width="6" height="28" fill="#f5c451"/>
+      <rect x="128" y="345" width="40" height="22" fill="#1f9a5a"/><rect x="145" y="345" width="6" height="22" fill="#f5c451"/>
+      <rect x="178" y="340" width="30" height="27" fill="#f5c451"/><rect x="190" y="340" width="6" height="27" fill="#e0243f"/>
+     </g>
+    </svg>
+   </div>
+   <div class="pop" id="pop">🎄 แตะป้ายบนต้นเพื่ออ่านคำอวยพร</div>
+  </div>
+  <div>
+   <form class="card" id="form">
+    <div class="t">🎄 การ์ดอวยพรคริสต์มาส 🎄</div>
+    <label>ชื่อผู้อวยพร</label><input name="name" required maxlength="40" placeholder="เช่น น้องมายด์">
+    <label>คำอวยพร</label><textarea name="message" required maxlength="300" placeholder="เขียนคำอวยพรถึงทุกคน..."></textarea>
+    <label>เลือกสีป้ายห้อย</label>
+    <div class="colors">
+     <label><input type="radio" name="color" value="#ff6fa8" checked><i style="background:#ff6fa8"></i>ชมพู</label>
+     <label><input type="radio" name="color" value="#f5b400"><i style="background:#f5b400"></i>ทอง</label>
+     <label><input type="radio" name="color" value="#2fc48d"><i style="background:#2fc48d"></i>เขียวมินต์</label>
+     <label><input type="radio" name="color" value="#4aa8ff"><i style="background:#4aa8ff"></i>ฟ้า</label>
+    </div>
+    <button class="btn" type="submit">🔔 แขวนคำอวยพรบนต้น ⭐</button>
+    <p class="msg" id="msg"></p>
+   </form>
+   <div class="latest"><h5>💌 คำอวยพรล่าสุด</h5><div class="list" id="list"></div></div>
+  </div>
+ </div>
+</section>
+
+<footer><h3>ZERO WASTE</h3><small>MERRY CHRISTMAS</small></footer>
+<p class="credit">ESG · รีไซเคิล · ต้นไม้แห่งการเกิดใหม่</p>
+</div></div>
+
+<script>
+// ===== ตั้งค่า: วาง Web app URL จาก Google Apps Script =====
+const SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+// ==========================================================
+const SAMPLES=[
+ {name:'น้องแอนนา',message:'ขอให้ทุกคนมีความสุขมาก ๆ สุขภาพแข็งแรง ปีใหม่นี้สมหวังทุกอย่างเลยนะคะ',color:'#ff6fa8',time:'2026-12-01'},
+ {name:'พี่บิว',message:'ขอให้มีความสุขทุกวัน',color:'#2fc48d',time:'2026-12-02'},
+ {name:'ผู้มาเยือน',message:'ต้นไม้แห่งการเกิดใหม่ สวยมาก',color:'#f5b400',time:'2026-12-03'}];
+
+/* garland bulbs */
+(()=>{const g=document.getElementById('bulbs'),cols=['#ff4561','#f5c451','#3ee6d0','#ff9ec7','#8ef0c8','#4aa8ff'];
+ for(let i=0;i<24;i++){const x=10+i*19.5,y=8+Math.abs(Math.sin(i/4*Math.PI))*24;
+  g.insertAdjacentHTML('beforeend',`<circle class="bulb" cx="${x}" cy="${y+5}" r="4.5" fill="${cols[i%6]}" style="filter:drop-shadow(0 0 5px ${cols[i%6]})"/>`)}
+ g.insertAdjacentHTML('beforeend','<text x="232" y="22" font-size="18">🔔</text><text x="112" y="36" font-size="14">🎀</text><text x="352" y="36" font-size="14">🎀</text>');
+ const L=document.getElementById('lights');
+ for(let i=0;i<28;i++){const t=(i%7+1)/8,row=Math.floor(i/7);const y=110+row*65+t*20,half=(y-70)/285*115,x=150+(t*2-1)*half*.95;
+  L.insertAdjacentHTML('beforeend',`<circle class="bulb" cx="${x}" cy="${y}" r="3.5" fill="${cols[i%6]}" style="filter:drop-shadow(0 0 4px ${cols[i%6]});animation-delay:${(i%5)*.25}s"/>`)}
+})();
+
+/* snow + glitter canvas (behind content via low opacity, pointer-events none) */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,flakes=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<140;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+.6,s:Math.random()*.8+.3,d:Math.random()*Math.PI*2,g:Math.random()<.15});
+let wind=0;
+(function loop(t){cx.clearRect(0,0,W,H);wind=Math.sin(t/4000)*.6;
+ for(const f of flakes){f.y+=f.s;f.x+=wind+Math.sin(f.d+=.01)*.3;if(f.y>H){f.y=-5;f.x=Math.random()*W}if(f.x>W)f.x=0;if(f.x<0)f.x=W;
+  cx.globalAlpha=f.g?.4+Math.random()*.5:.55;cx.fillStyle=f.g?'#f5c451':'#fff';cx.beginPath();cx.arc(f.x,f.y,f.g?f.r*.6:f.r,0,7);cx.fill()}
+ requestAnimationFrame(loop)})(0);
+
+/* wishes */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let wishes=[],placed=[];
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function spot(seed){let r=seed,best=null,bd=-1;
+ for(let k=0;k<25;k++){r=Math.imul(r^(r>>>15),2246822507)>>>0;const v=(r%1000)/1000;r=Math.imul(r^(r>>>13),3266489909)>>>0;const u=(r%1000)/1000;
+  const y=0.28+v*0.6,half=(y*400-70)/285*115/300*0.88,x=0.5+(u*2-1)*half;
+  const d=Math.min(1,...placed.map(p=>Math.hypot(p[0]-x,(p[1]-y)*.75)));if(d>bd){bd=d;best=[x,y]}if(d>.13)break}
+ placed.push(best);return best}
+function render(newOne){
+ const box=document.getElementById('treebox');box.querySelectorAll('.tag').forEach(e=>e.remove());placed=[];
+ wishes.forEach((w,i)=>{const[x,y]=spot(hash(w.name+w.message+w.time));const d=document.createElement('div');
+  d.className='tag'+(w===newOne?' new':'');d.style.cssText=`left:${x*100}%;top:${y*100}%;background:${w.color||'#ff6fa8'};animation-delay:${(i%6)*.3}s`;
+  d.textContent=w.name.slice(0,8);d.title=w.name;d.onclick=()=>showPop(w);box.appendChild(d)});
+ document.getElementById('total').textContent=wishes.length;
+ document.getElementById('list').innerHTML=[...wishes].reverse().map(w=>`<div class="li"><b><i style="background:${esc(w.color)}"></i>${esc(w.name)}</b>${esc(w.message)}</div>`).join('');
+}
+function showPop(w){document.getElementById('pop').innerHTML=`<b>${esc(w.name)}</b><br>${esc(w.message)}`}
+async function load(){
+ if(SCRIPT_URL.startsWith('PASTE')){wishes=JSON.parse(localStorage.wishes||'null')||[...SAMPLES];return render()}
+ try{wishes=await (await fetch(SCRIPT_URL)).json()}catch(e){wishes=[...SAMPLES]}render()}
+load();setInterval(()=>!SCRIPT_URL.startsWith('PASTE')&&!document.hidden&&load(),30000);
+
+document.getElementById('form').onsubmit=async e=>{
+ e.preventDefault();const f=e.target,btn=f.querySelector('button'),msg=document.getElementById('msg');
+ const w={...Object.fromEntries(new FormData(f)),time:new Date().toISOString()};
+ btn.disabled=true;msg.textContent='กำลังแขวน...';
+ try{
+  if(SCRIPT_URL.startsWith('PASTE')){wishes.push(w);localStorage.wishes=JSON.stringify(wishes)}
+  else{await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(w)});wishes.push(w)}
+  render(w);showPop(w);msg.textContent='แขวนคำอวยพรเรียบร้อย 🎉';f.reset();sparkle(btn);
+ }catch(err){msg.textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง'}
+ btn.disabled=false};
+
+function sparkle(el){const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent=['✨','⭐','❄️'][i%3];
+ s.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top}px;z-index:99;pointer-events:none;transition:all 1s ease-out;font-size:14px`;document.body.appendChild(s);
+ requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*200}px,${-Math.random()*150}px)`;s.style.opacity=0});setTimeout(()=>s.remove(),1100)}}
+document.querySelectorAll('.btn').forEach(b=>b.addEventListener('pointerenter',()=>sparkle(b)));
+</script>
+</body>
+</html>
